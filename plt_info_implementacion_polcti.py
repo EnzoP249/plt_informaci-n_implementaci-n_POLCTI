@@ -110,9 +110,9 @@ fusion7 = fusion7[["COD_OP","NOMBRE_OP", "COD_LINEAMIENTO", "NOMBRE_LINEAMIENTO"
 #fusion8 = pd.merge(actividad_operativa, servicio, on="COD_SERVICIO", how="left")
 
 
-###############################################################################
-# ANALISIS EN FUNCIÓN DEL ESTADO DE LAS ASISTENCIAS TÉCNCIAS
-###############################################################################
+######################################################################################################
+# ANALISIS DEL ESTADO DE LAS ASISTENCIAS TÉCNCIAS PARA LA IMPLEMENTACIÓN DE LOS SERVICIOS DE LA POLCTI
+######################################################################################################
 
 # Considerando el dataframe fusion7, se construye un subdataframe
 asistencia = fusion7[["COD_OP", "NOMBRE_OP", "COD_LINEAMIENTO", 'NOMBRE_LINEAMIENTO',
@@ -300,30 +300,42 @@ asistencia.loc[
 ]     
      
 
-# Se calcula preliminarmente una distribución del estado de los servicios en torno a si variaron o no
+# Se procede a rellenar la información del CONCYTEC
+asistencia.loc[
+    asistencia["COD_ACTOR"] == "R.01",
+    cols
+] = "Sin cambios"
+     
+
+# Se procede a rellenar la información de los gobiernos regionales
+asistencia.loc[
+    asistencia["COD_ACTOR"] == "R.04",
+    cols
+] = "No reporta"
+
+
+# al 18 de febrero de 2026, se reemplaza los valores vacios con la etiqueta sin información
+asistencia["ESTADO_SERVICIO"] = asistencia["ESTADO_SERVICIO"].replace(r'^\s*$', 'Sin información', regex=True)
+asistencia["ESTADO_IND_CALIDAD"] = asistencia["ESTADO_IND_CALIDAD"].replace(r'^\s*$', 'Sin información', regex=True)
+asistencia["ESTADO_IND_COBERTURA"] = asistencia["ESTADO_IND_COBERTURA"].replace(r'^\s*$', 'Sin información', regex=True)
+asistencia["ESTADO_ACT_OPERATIVA"] = asistencia["ESTADO_ACT_OPERATIVA"].replace(r'^\s*$', 'Sin información', regex=True)
+
+
+# Se analiza preliminarmente una distribución del estado de los servicios en torno a si variaron o no 
 asistencia.ESTADO_SERVICIO.value_counts()
+asistencia.ESTADO_SERVICIO.value_counts(normalize=True).round(3)*100
 
+# Se analiza la distribución del estado del indicador de calidad
+asistencia.ESTADO_IND_CALIDAD.value_counts(normalize=True).round(3)*100
 
+# Se analiza la distribución del estado del indicador de cobertura
+asistencia.ESTADO_IND_COBERTURA.value_counts(normalize=True).round(3)*100
 
+# Se analiza la distribución del estado de las actividades operativas
+asistencia.ESTADO_ACT_OPERATIVA.value_counts(normalize=True).round(3)*100
 
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
+# Se constituyen distribuciones para obtener una información general del proceso de implementación de la POLCTI
 
-
-     
-     
-     
 
 
 
