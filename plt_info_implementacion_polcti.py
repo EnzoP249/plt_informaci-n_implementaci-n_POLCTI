@@ -106,8 +106,9 @@ fusion7 = fusion7[["COD_OP","NOMBRE_OP", "COD_LINEAMIENTO", "NOMBRE_LINEAMIENTO"
                    "COD_INDICADOR_SRV", "NOMBRE_INDICADOR_SRV", "TIPO_INDICADOR","RESPONSABLE_INDICADOR", 'Año_2024', 'Año_2025', 'Año_2026', 'Año_2027', 'Año_2028', 'Año_2029',
                    'Año_2030']]
 
+
 # En octavo lugar, se relaciona el dataframe op con el dataframe actividad operativa
-#fusion8 = pd.merge(actividad_operativa, servicio, on="COD_SERVICIO", how="left")
+fusion8 = pd.merge(fusion7, actividad_operativa, on="COD_SERVICIO", how="left")
 
 
 ######################################################################################################
@@ -334,11 +335,35 @@ asistencia.ESTADO_IND_COBERTURA.value_counts(normalize=True).round(3)*100
 # Se analiza la distribución del estado de las actividades operativas
 asistencia.ESTADO_ACT_OPERATIVA.value_counts(normalize=True).round(3)*100
 
-# Se constituyen distribuciones para obtener una información general del proceso de implementación de la POLCTI
+###############################################################################
+# ANÁLISIS DE LA VERIFICACIÓN DE LOS SERVICIOS EN LOS PLANES ESTRATÉGICOS
+###############################################################################
+
+# Se considera el dataframe fusion8
+fusion8.columns
+
+matriz = fusion8[["COD_OP", "NOMBRE_OP", "COD_LINEAMIENTO", "NOMBRE_LINEAMIENTO",
+                  "COD_SERVICIO", "NOMBRE_SERVICIO", "TIPO_SERVICIO", "ALCANCE_SERVICIO",
+                  "NOMBRE_ACTOR", "NOMBRE_AO", "NOMBRE_INDICADOR_SRV", "TIPO_INDICADOR"]]
 
 
+# Se crean dos columnas adicionales al dataframe matriz
+matriz["ACTIVIDAD_POI"] = ""
+matriz["INDICADOR_AEI"] = ""
+matriz["VERIFICACION_SERV"] = ""
 
 
+# Se reorganiza el dataframe matriz
+matriz.columns
+matriz = matriz[["COD_OP", "NOMBRE_OP", "COD_LINEAMIENTO", "NOMBRE_LINEAMIENTO",
+                  "COD_SERVICIO", "NOMBRE_SERVICIO", "TIPO_SERVICIO", "ALCANCE_SERVICIO",
+                  "NOMBRE_ACTOR", "NOMBRE_AO", "ACTIVIDAD_POI","VERIFICACION_SERV","NOMBRE_INDICADOR_SRV", "TIPO_INDICADOR", "INDICADOR_AEI"]]
+
+
+matriz.loc[matriz["COD_SERVICIO"] == "S.01.02.01", "ACTIVIDAD_POI"] = "RO.CO.DP.01. Promoción y fortalecimiento del SINACTI"
+matriz.loc[matriz["COD_SERVICIO"] == "S.01.02.02", "ACTIVIDAD_POI"] = "RO.CO.IT.12. Capacitación de gestores tecnológicos en metodologías de innovación y transferencia tecnológica/RO.CO.IT.14.Asistencia técnica a emprendimientos universitarios con potencial de transferencia tecnológica/RO.CO.IT.15.Asistencia técnica y acompañamiento a Oficinas de Transferencia Tecnológica (OTT) en universidades e IPIs"
+matriz.loc[matriz["COD_SERVICIO"] == "S.01.04.01", "ACTIVIDAD_POI"] = "RO.CO.CT.02. Elaboración, actualización y/o implementación  de instrumentos y/o documentos técnicos vinculados al desarrollo y/o promoción de la Ciencia, Tecnología y Talentos"
+matriz.loc[matriz["COD_SERVICIO"] == "S.01.04.02", "ACTIVIDAD_POI"] = "RO.CO.CT.23. Implementación de espacios de vinculación académica y científica entre instituciones de educación superior y de educación básica orientadas al fomento de la vocación científica en los estudiantes"
 
 
 
